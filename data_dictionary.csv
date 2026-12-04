@@ -1,0 +1,64 @@
+file,variable,description,unit_or_domain
+runs.csv,experiment,"Experiment code: A sensors sweep, B malicious-server fraction, W sub-channel bandwidth, X shared 40 MHz bandwidth, S parameter sensitivity, M MobileSep network, H attack-intensity mismatch, D trust-parameter ablation, T trust-threshold baseline sensitivity, P pessimistic int32-bias accumulators",categorical
+runs.csv,config,"Configuration within the experiment: number of sensors (A, X), malicious fraction (B), sub-channel bandwidth in MHz (W, M, P), setting name (S), true per-frame corruption probability (H), scenario static/onoff (D), threshold-checksize pair (T)",see parameters.json
+runs.csv,run,"Independent replication index; seeds topology, channels, threats and outcomes. Runs are the unit of statistical independence",integer
+runs.csv,scheme,"Offloading scheme: IATO, IATO-BIN (no DNN partitioning), IATO-GR (greedy solver), TRUST-TH (trust-threshold baseline), TU-IA (fixed trust), MAX-PROT (always five-frame checks), IU (no integrity protection), LC (local computing). In experiment D the label also encodes the trust parameters as IATO:l<lambda>_z<z>",categorical
+runs.csv,cost,"Mean realized cost per task: w_T*T + w_E*E + w_R*psi_i for accepted corrupted results (w_T=w_E=w_R=1)",dimensionless (1 s of delay = 1 J = 1 unit)
+runs.csv,T,Mean realized delay per task including local recovery after a failed check,seconds
+runs.csv,E,Mean realized energy per sensor task including recovery,joules
+runs.csv,met,Deadline satisfaction ratio: fraction of tasks completed within their deadline (recovery included),fraction in [0;1]
+runs.csv,det,Fraction of tasks whose MAC check or spot-check fired and which therefore triggered local recovery,fraction in [0;1]
+runs.csv,local,Fraction of tasks executed entirely on the sensor,fraction in [0;1]
+runs.csv,partial,Fraction of tasks offloaded with a split point s>=1 (partial offloading),fraction in [0;1]
+runs.csv,crit_local,Fraction of critical tasks executed locally; blank when the topology contains no critical sensor,fraction in [0;1]
+runs.csv,mode_tr,Fraction of tasks verified in trace mode (Freivalds check of committed accumulators),fraction in [0;1]
+runs.csv,mode_rx,Fraction of tasks verified in re-execution mode (secret local re-execution of challenged frames),fraction in [0;1]
+runs.csv,corr,Undetected corruption rate over all tasks: accepted results that are corrupted,fraction in [0;1]
+runs.csv,corr_crit,Undetected corruption rate over critical tasks (tolerance 1e-3 by default); blank when no critical sensor exists,fraction in [0;1]
+runs.csv,corr_norm,Undetected corruption rate over normal tasks (tolerance 1e-2),fraction in [0;1]
+runs.csv,n_tasks,Number of task instances in the run (sensors x slots),count
+runs.csv,n_crit,Number of critical task instances in the run,count
+runs.csv,k_corr,Number of accepted corrupted results in the run (all tasks); numerator of corr,count
+runs.csv,k_crit,Number of accepted corrupted results among critical tasks; numerator of corr_crit,count
+runs.csv,k_norm,Number of accepted corrupted results among normal tasks; numerator of corr_norm,count
+runs.csv,time,Mean solver (decision) time per slot on one CPU core,seconds
+runs.csv,rounds,Mean number of best-response rounds of the first TD-BRE start per slot,count
+runs.csv,share_lvl_*,"Share of all tasks using each integrity level: none, MAC, and SC(m) with m in {2,3,5} in trace or re-execution mode",fraction in [0;1]
+runs.csv,share_lvl_crit_*,Same shares restricted to critical tasks (the remainder of each row is the locally executed share),fraction in [0;1]
+runs.csv,share_lvl_norm_*,Same shares restricted to normal tasks,fraction in [0;1]
+runs.csv,share_split_s0..s4,Share of tasks offloaded at split point s (s = number of DNN blocks executed on the sensor),fraction in [0;1]
+runs.csv,share_split_local,Share of tasks executed locally (complement of the split shares),fraction in [0;1]
+onoff_timeseries.csv,run,Replication index of the on-off attack experiment,integer
+onoff_timeseries.csv,slot,Time slot index; the honest server switches to theta=0.7 at slot 200,integer
+onoff_timeseries.csv,scheme,"IATO:l0.95 (forgetting), IATO:l1.0 (no forgetting), TRUST-TH",categorical
+onoff_timeseries.csv,trust_estimate_onoff_server,Detection-weighted Beta reputation estimate of the switching server at the start of the slot,probability in [0;1]
+onoff_timeseries.csv,lower_trust_onoff_server,Conservative lower trust estimate (mean minus z times the Beta-form dispersion),probability in [0;1]
+onoff_timeseries.csv,offload_share_onoff_server,Fraction of sensors offloading to the switching server in that slot,fraction in [0;1]
+onoff_timeseries.csv,corruption_rate_slot,Fraction of tasks in that slot whose accepted result is corrupted,fraction in [0;1]
+onoff_runs.csv,server_onoff / server_malicious / server_honest_ref,Indices of the switching server, the permanently malicious server and a reference honest server,integer index in [0;4]
+onoff_runs.csv,theta_true_onoff / theta_true_malicious,True honest-execution probability before the switch and of the malicious server,probability in [0;1]
+onoff_runs.csv,switch_slot / n_slots,Slot at which the on-off server switches; run length,slots
+solver_gap.csv,server_capacity_GHz,Edge-server CPU capacity of the small instances used for exhaustive search,GHz
+solver_gap.csv,n_sensors,Instance size (exhaustive search enumerates all admissible profiles),count
+solver_gap.csv,instance,Instance index (40 random instances per row of Table V),integer
+solver_gap.csv,method,"BR plain best response, GR greedy, R1/R4/R8 TD-BRE with 1/4/8 starts",categorical
+solver_gap.csv,relative_gap,(objective of the method minus optimum) / optimum; 0 means the optimum was found,fraction
+solver_gap.csv,solver_time_s / exhaustive_time_s,Wall-clock time of the method and of exhaustive enumeration on one CPU core,seconds
+solver_gap.csv,n_admissible_profiles,Number of admissible decision profiles enumerated for that instance,count
+solver_runtime.csv,method,"GR greedy, R1 TD-BRE single start, R4 TD-BRE four starts (timing measured after JIT warm-up)",categorical
+solver_runtime.csv,runtime_s,Solver time for one slot decision,seconds
+solver_runtime.csv,br_rounds,Number of best-response rounds of the first start,count
+solver_convergence.csv,move_index,Index of the accepted move within one TD-BRE start (0 is the all-local start),integer
+solver_convergence.csv,potential_J,Value of the exact potential (system cost) after the move,dimensionless
+solver_convergence.csv,move_type,best_response or exchange,categorical
+solver_convergence.csv,J_multistart_R4,Final potential of the four-start solution used to normalize the trace,dimensionless
+dnn_blocks.csv,flops,Floating-point operations per frame of the block,FLOPs
+dnn_blocks.csv,activation_bits_out,Size of the activation produced by the block (input frame in the row labelled input),bits
+dnn_blocks.csv,trace_bits,Size of the verification trace of the block per frame (bit-packed accumulators),bits
+dnn_blocks.csv,verification_ops,Field operations needed to verify the block per challenged frame (Freivalds plus exact recomputation),operations
+dnn_blocks.csv,bias_assumption,"Accumulator width assumption: b_max<=P_max (used throughout the paper) or b_max=2^31-1 (pessimistic int32 bias)",categorical
+dnn_profiles.csv,fan_in,Number of multiply-accumulate terms per output element of the layer,count
+dnn_profiles.csv,accumulator_bits,Two's-complement accumulator width from Eq. (1) with b_max<=P_max,bits
+dnn_profiles.csv,output_elements,Number of output elements of the layer per frame,count
+parameters.json,default_parameters,All simulator parameters of Table IV (powers in W; bandwidths in Hz; capacities in cycles/s; tolerances as probabilities),mixed
+parameters.json,experiment_settings,Parameters changed per experiment relative to the defaults,mixed

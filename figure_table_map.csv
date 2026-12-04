@@ -1,0 +1,17 @@
+manuscript_element,title,data_file,filter,script_command
+Table III,Per-block profiles of SensorNet and MobileSep,data/dnn_blocks.csv; data/dnn_profiles.csv,bias_assumption = b_max<=P_max,python plots2.py MOD
+Table V,Optimality gap against exhaustive search,data/solver_gap.csv,all rows,python plots2.py F
+Fig. 2(a),Convergence of TD-BRE,data/solver_convergence.csv,all rows,python plots2.py EG
+Fig. 2(b),Solver runtime per slot,data/solver_runtime.csv,all rows,python plots2.py EG
+Fig. 3,Performance versus number of sensors,data/runs.csv,experiment = A,python plots2.py A
+Table VI,Detailed results at N = 40,data/runs.csv,experiment = A and config = 40,python plots2.py A
+Table VII,Trust-threshold baseline sensitivity,data/runs.csv,experiment = T,python plots2.py T
+Fig. 4,Trust dynamics under an on-off attack,data/onoff_timeseries.csv; data/onoff_runs.csv,all rows,python plots2.py C
+Table VIII,Trust-parameter ablation,data/runs.csv,experiment = D,python plots2.py D
+Fig. 5,Performance versus fraction of malicious servers,data/runs.csv,experiment = B,python plots2.py B
+Fig. 6(a)(b)(d),Sub-channel bandwidth sweep,data/runs.csv,experiment = W,python plots2.py W
+Fig. 6(c),Shared 40 MHz system bandwidth,data/runs.csv,experiment = X,python plots2.py W
+Section VI-H (int32-bias check),Pessimistic accumulator widths at 4 MHz,data/runs.csv,experiment = P (compare with experiment W config 4.0),python plots2.py P
+Table IX,Sensitivity analysis,data/runs.csv,experiment = S,python plots2.py S
+Table X,Results with MobileSep,data/runs.csv,experiment = M,python plots2.py M
+Fig. 7,Robustness to stealthier attackers,data/runs.csv,experiment = H,python plots2.py H

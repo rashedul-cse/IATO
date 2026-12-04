@@ -1,0 +1,326 @@
+{
+ "default_parameters": {
+  "model": "sensornet",
+  "M": 5,
+  "area": 600.0,
+  "ap_pos": [
+   [
+    150.0,
+    150.0
+   ],
+   [
+    450.0,
+    150.0
+   ],
+   [
+    150.0,
+    450.0
+   ],
+   [
+    450.0,
+    450.0
+   ],
+   [
+    300.0,
+    300.0
+   ]
+  ],
+  "W_up": 1000000.0,
+  "W_dn": 1000000.0,
+  "W_share": null,
+  "N0_dbm_hz": -174.0,
+  "NF_db": 9.0,
+  "shadow_db": 8.0,
+  "p_tx": 0.1,
+  "p_ap": 1.0,
+  "p_rx": 0.05,
+  "fl_range": [
+   800000000.0,
+   1200000000.0
+  ],
+  "kappa": 1e-27,
+  "F": 25000000000.0,
+  "Q": 20,
+  "gamma": 1.25,
+  "field_cost": 4.0,
+  "xi_H": 5.0,
+  "hash_bits": 256,
+  "nonce_bits": 128,
+  "t_acc": 0.005,
+  "b_range": [
+   8,
+   16
+  ],
+  "T_range": [
+   0.8,
+   1.8
+  ],
+  "Emax": 2.5,
+  "q_range": [
+   0.0,
+   0.05
+  ],
+  "critical_frac": 0.4,
+  "eps_norm": 0.01,
+  "eps_crit": 0.001,
+  "psi_norm": 5.0,
+  "psi_crit": 50.0,
+  "theta_honest": [
+   0.99,
+   1.0
+  ],
+  "theta_mal": [
+   0.6,
+   0.8
+  ],
+  "mal_frac": 0.4,
+  "beta": 0.5,
+  "XI": [
+   0.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0,
+   2.0
+  ],
+  "DEL": [
+   0.0,
+   64.0,
+   64.0,
+   64.0,
+   64.0,
+   64.0,
+   64.0,
+   64.0
+  ],
+  "MU": [
+   0.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "MCHK": [
+   0,
+   0,
+   2,
+   3,
+   5,
+   2,
+   3,
+   5
+  ],
+  "MODE": [
+   0,
+   0,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2
+  ],
+  "splits": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "lamT": 1.0,
+  "lamE": 1.0,
+  "lamR": 1.0,
+  "Gamma": 10.0,
+  "a0": 9.0,
+  "b0": 1.0,
+  "forget": 0.95,
+  "z": 1.0,
+  "tau_fixed": 0.9,
+  "theta_th": 0.85,
+  "th_m": 2,
+  "R": 4
+ },
+ "experiment_settings": {
+  "A": {
+   "n_sensors": [
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+   ],
+   "runs": 16,
+   "slots": 150
+  },
+  "B": {
+   "mal_frac": [
+    0.0,
+    0.2,
+    0.4,
+    0.6,
+    0.8
+   ],
+   "runs": 8,
+   "slots": 150
+  },
+  "W": {
+   "W_up=W_dn (MHz)": [
+    0.25,
+    0.5,
+    1,
+    2,
+    4
+   ],
+   "runs": 12,
+   "slots": 150
+  },
+  "X": {
+   "W_share (MHz)": 40,
+   "n_sensors": [
+    10,
+    20,
+    40,
+    60
+   ],
+   "runs": 6,
+   "slots": 150
+  },
+  "S": {
+   "settings": [
+    "default",
+    "eps_crit=1e-4",
+    "eps_crit=1e-2",
+    "psi_crit=10",
+    "psi_crit=250",
+    "F=10 GHz",
+    "F=50 GHz",
+    "B in 4..8",
+    "B in 16..32",
+    "(a0,b0)=(1,1)",
+    "(a0,b0)=(19,1)"
+   ],
+   "runs": 6,
+   "slots": 150
+  },
+  "M": {
+   "model": "mobilesep",
+   "W_up=W_dn (MHz)": [
+    0.5,
+    1,
+    2,
+    4
+   ],
+   "runs": 6,
+   "slots": 150
+  },
+  "H": {
+   "beta_true": [
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+   ],
+   "runs": 6,
+   "slots": 150
+  },
+  "D": {
+   "forget": [
+    0.9,
+    0.95,
+    1.0
+   ],
+   "z": [
+    0,
+    1,
+    2
+   ],
+   "scenarios": [
+    "static",
+    "onoff (switch at slot 150)"
+   ],
+   "runs": 5,
+   "slots": 300
+  },
+  "T": {
+   "theta_th": [
+    0.85,
+    0.9,
+    0.95
+   ],
+   "th_m": [
+    2,
+    5
+   ],
+   "runs": 6,
+   "slots": 150
+  },
+  "P": {
+   "bias_max": 2147483647,
+   "W_up=W_dn (MHz)": 4,
+   "runs": 6,
+   "slots": 150
+  },
+  "C": {
+   "mal_frac": 0.2,
+   "runs": 10,
+   "slots": 400,
+   "switch_slot": 200,
+   "theta_after_switch": 0.7
+  },
+  "F": {
+   "M": 2,
+   "n_sensors": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "F (GHz)": [
+    6,
+    10
+   ],
+   "instances": 40
+  },
+  "G": {
+   "n_sensors": [
+    20,
+    40,
+    60,
+    80,
+    100
+   ],
+   "slots": 10,
+   "seeds": 3
+  },
+  "E2": {
+   "n_sensors": [
+    20,
+    40,
+    60
+   ],
+   "instances": 5,
+   "warm-up slots": 100
+  }
+ },
+ "experiment_names": {
+  "A": "sensors",
+  "B": "malicious_fraction",
+  "W": "bandwidth",
+  "X": "shared_bandwidth",
+  "S": "sensitivity",
+  "M": "mobilesep",
+  "H": "attack_intensity",
+  "D": "trust_ablation",
+  "T": "trustth_sensitivity",
+  "P": "int32_bias",
+  "C": "onoff_attack"
+ }
+}

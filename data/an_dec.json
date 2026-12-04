@@ -1,0 +1,53 @@
+{
+ "20": {
+  "t_ms": 3.1771198149992115,
+  "met_ignored": 0.7988958333333334,
+  "met_charged": 0.6684166666666667,
+  "met_budgeted": 0.75,
+  "cost_ignored": 1.9589411253998184,
+  "cost_charged": 1.8925925211080439,
+  "cost_budgeted": 1.901837285140112,
+  "cost_budgeted_ci": 0.11669044930754632,
+  "local_budgeted": 0.23012500000000002,
+  "local_charged": 0.2225416666666667,
+  "miss_ctrl_charged": 0.16679166666666667,
+  "miss_ctrl_budgeted": 0.08016666666666666,
+  "crit_p": 0.0,
+  "crit_hi": 0.0007564070012392408,
+  "crit_k": 0
+ },
+ "40": {
+  "t_ms": 18.435919312501788,
+  "met_ignored": 0.7991458333333333,
+  "met_charged": 0.443875,
+  "met_budgeted": 0.6142500000000001,
+  "cost_ignored": 2.1045738357258283,
+  "cost_charged": 2.12715284307291,
+  "cost_budgeted": 2.1341865715988626,
+  "cost_budgeted_ci": 0.0413027672497184,
+  "local_budgeted": 0.33197916666666666,
+  "local_charged": 0.32795833333333335,
+  "miss_ctrl_charged": 0.3514791666666667,
+  "miss_ctrl_budgeted": 0.17179166666666668,
+  "crit_p": 0.0,
+  "crit_hi": 0.00040640548902494986,
+  "crit_k": 0
+ },
+ "60": {
+  "t_ms": 73.62383875249407,
+  "met_ignored": 0.7349444444444444,
+  "met_charged": 0.33234722222222224,
+  "met_budgeted": 0.5217777777777778,
+  "cost_ignored": 2.3036951325441457,
+  "cost_charged": 2.360239099168105,
+  "cost_budgeted": 2.3658253561784925,
+  "cost_budgeted_ci": 0.0202349830499066,
+  "local_budgeted": 0.4743194444444444,
+  "local_charged": 0.46894444444444444,
+  "miss_ctrl_charged": 0.3766111111111111,
+  "miss_ctrl_budgeted": 0.1693472222222222,
+  "crit_p": 0.0,
+  "crit_hi": 0.00029099350754194735,
+  "crit_k": 0
+ }
+}
